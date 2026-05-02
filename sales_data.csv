@@ -1,0 +1,15 @@
+order_id,date,product,category,quantity,unit_price,region,salesperson
+1021,2024-08-05,Laptop,Electronics,2,47000,North,Rashid
+1022,2024-08-12,Chair,Furniture,7,3600,South,Ali
+1023,2024-08-18,Monitor,Electronics,3,12500,West,Sara
+1024,2024-09-02,Desk,Furniture,5,8200,East,Mike
+1025,2024-09-10,Keyboard,Electronics,30,1400,North,Rashid
+1026,2024-09-15,Headphones,Electronics,20,2600,South,Ali
+1027,2024-10-01,Laptop,Electronics,4,48000,West,Sara
+1028,2024-10-12,Chair,Furniture,12,3700,East,Mike
+1029,2024-10-20,Monitor,Electronics,6,13000,North,Rashid
+1030,2024-11-05,Desk,Furniture,3,8500,South,Ali
+1031,2024-11-18,Keyboard,Electronics,35,1500,West,Sara
+1032,2024-12-01,Headphones,Electronics,25,2700,East,Mike
+1033,2024-12-10,Laptop,Electronics,5,49000,North,Rashid
+1034,2024-12-22,Chair,Furniture,15,3800,South,Ali
