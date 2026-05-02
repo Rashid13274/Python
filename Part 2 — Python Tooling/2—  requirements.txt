@@ -1,0 +1,28 @@
+# requirements.txt
+# ─────────────────────────────────────────────────────────────
+# Lists every package your project needs + pinned versions.
+# Pinning versions ensures everyone gets the exact same code.
+# ─────────────────────────────────────────────────────────────
+
+# Exact version pins (recommended for production)
+django==4.2.7
+fastapi==0.104.1
+uvicorn==0.24.0
+
+# Minimum version (flexible — useful for libraries)
+requests>=2.28.0
+
+# Compatible release (~= allows patch updates: 2.28.x but not 2.29)
+aiohttp~=3.9.0
+
+# Multiple requirements files (common pattern)
+# requirements/
+#   base.txt       ← shared between all environments
+#   dev.txt        ← dev-only tools (flake8, black, pytest)
+#   prod.txt       ← prod-only (gunicorn, sentry-sdk)
+
+# dev.txt would start with:
+# -r base.txt        ← include base.txt first
+# flake8==6.1.0
+# black==23.10.0
+# pytest==7.4.3

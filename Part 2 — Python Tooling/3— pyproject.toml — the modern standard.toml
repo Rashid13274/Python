@@ -1,0 +1,81 @@
+# pyproject.toml
+# ─────────────────────────────────────────────────────────────
+# The modern replacement for setup.py + requirements.txt.
+# PEP 517/518 standard — used by poetry, hatch, flit, pip.
+# One file to rule: project metadata, dependencies, tool configs.
+# ─────────────────────────────────────────────────────────────
+
+[build-system]
+# Tells pip HOW to build this package
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+
+[project]
+# ── Project metadata ──────────────────────────────────────────
+name        = "my-student-api"
+version     = "1.0.0"
+description = "Student management REST API"
+readme      = "README.md"
+requires-python = ">=3.11"
+
+# ── Runtime dependencies ──────────────────────────────────────
+# Replaces requirements.txt for installable packages
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "sqlalchemy>=2.0.0",
+    "pydantic>=2.0.0",
+]
+
+
+[project.optional-dependencies]
+# pip install my-student-api[dev]   ← installs these too
+dev = [
+    "flake8>=6.1.0",
+    "black>=23.10.0",
+    "mypy>=1.6.0",
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+
+# ── Tool configurations ───────────────────────────────────────
+# Instead of separate .flake8, mypy.ini, .black files,
+# all tool configs live here under [tool.TOOLNAME]
+
+[tool.black]
+# black formats your code automatically
+line-length    = 88      # max characters per line
+target-version = ["py311"]
+# Run: black .           ← formats ALL .py files in project
+
+
+[tool.flake8]
+# flake8 checks for style errors (won't auto-fix, just warns)
+max-line-length = 88     # match black's line length
+extend-ignore   = [
+    "E203",              # whitespace before ':' (black handles this)
+    "E501",              # line too long (black handles this)
+    "W503",              # line break before binary operator
+]
+exclude = [
+    ".venv",
+    "migrations",
+    "__pycache__",
+]
+# Run: flake8 .
+
+
+[tool.mypy]
+# mypy checks type hints for correctness
+python_version         = "3.11"
+strict                 = false
+ignore_missing_imports = true   # don't error on untyped libraries
+# Run: mypy .
+
+
+[tool.pytest.ini_options]
+# pytest configuration
+testpaths    = ["tests"]
+asyncio_mode = "auto"    # auto-detect async tests (pytest-asyncio)
