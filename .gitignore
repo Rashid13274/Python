@@ -1,0 +1,8 @@
+﻿myenv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.vscode/
+.pytest_cache/
+.DS_Store
